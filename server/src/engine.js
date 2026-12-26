@@ -1,6 +1,6 @@
 // The heart of the live match: bowl, persist, broadcast. Slow work (AI, push, summaries)
 // happens after the broadcast and is never awaited by it.
-import { computeScorecard, overFinished } from './cricket.js';
+import { computeScorecard, openSlot, overFinished } from './cricket.js';
 import { nextBall } from './simulator.js';
 import { templateLine } from './commentary.js';
 import { inningsSummary } from './summary.js';
@@ -29,6 +29,8 @@ export function createEngine({ db, bus, store, predictions, commentator, push, l
       return { ball, card: computeScorecard(await store.currentGame(matchId)) };
     });
     await bus.publish(ball);
+    // Scoreboard is pushed too, so phones never have to poll for it.
+    await bus.publish({ type: 'score', matchId, seq: ball.seq, scorecard: card, slot: openSlot(card) });
 
     commentator.add(ball);
     if (ball.wicket) push.wicket(ball).catch((err) => console.error('push:', err.message));
