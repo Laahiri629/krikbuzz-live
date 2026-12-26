@@ -41,7 +41,7 @@ export function useMatch(matchId) {
       } else if (event.type === 'chat') {
         setData((d) => (d.chat.some((m) => m.id === event.id) ? d : { ...d, chat: [...d.chat, event].slice(-100) }));
       } else if (event.type === 'leaderboard') {
-        setData((d) => ({ ...d, leaderboardVersion: d.leaderboardVersion + 1 }));
+        setData((d) => ({ ...d, leaderboard: event.leaderboard, leaderboardVersion: d.leaderboardVersion + 1 }));
       } else if (event.type === 'summary') {
         setData((d) => ({ ...d, summaries: [event, ...d.summaries].slice(0, 2) }));
       }

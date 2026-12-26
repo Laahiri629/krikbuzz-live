@@ -28,7 +28,7 @@ export function loadConfig(overrides = {}) {
     ballIntervalMs: int(env.BALL_INTERVAL_MS, 2500),
     simulate: env.SIMULATE !== 'off',
     keepBalls: int(env.KEEP_BALLS, 5000),
-    commentaryBatch: int(env.COMMENTARY_BATCH, 3),
+    commentaryBatch: int(env.COMMENTARY_BATCH, 5),
     commentaryDailyBudget: int(env.COMMENTARY_DAILY_BUDGET, 700),
     llmProviders: providers(),
     vapidPublicKey: env.VAPID_PUBLIC_KEY || '',

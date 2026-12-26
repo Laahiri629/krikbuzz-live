@@ -4,7 +4,8 @@
 //   3. send the queued messages, skipping balls already sent
 import { WebSocketServer } from 'ws';
 
-const MAX_BUFFERED = 1_000_000; // bytes; a client this far behind is dropped and replays on reconnect
+// Must be larger than a full replay (about 5,000 balls is under 3 MB).
+const MAX_BUFFERED = 8_000_000; // bytes; a client this far behind is dropped and replays on reconnect
 
 export function createHub({ store, matches }) {
   const wss = new WebSocketServer({ noServer: true, maxPayload: 1024 });

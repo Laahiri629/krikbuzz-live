@@ -63,7 +63,7 @@ export default function App() {
               <div id="panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
                 {tab === 'Live' && <Feed balls={data.balls} summaries={data.summaries} />}
                 {tab === 'Scorecard' && <Scorecard card={data.scorecard} />}
-                {tab === 'Predict' && <Predict matchId="demo" slot={data.slot} token={token} version={data.leaderboardVersion} onNeedLogin={needLogin} />}
+                {tab === 'Predict' && <Predict matchId="demo" slot={data.slot} token={token} version={data.leaderboardVersion} pushed={data.leaderboard} onNeedLogin={needLogin} />}
                 {tab === 'Chat' && <Chat matchId="demo" messages={data.chat} token={token} onSent={addChat} onNeedLogin={needLogin} />}
                 {tab === 'Ask' && <Ask matchId="demo" token={token} onNeedLogin={needLogin} />}
               </div>

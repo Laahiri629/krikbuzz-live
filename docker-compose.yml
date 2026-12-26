@@ -1,0 +1,20 @@
+# Two app instances sharing one match through Redis: http://localhost:3001 and http://localhost:3002
+x-app: &app
+  build: .
+  depends_on:
+    db: { condition: service_healthy }
+    redis: { condition: service_started }
+  environment:
+    JWT_SECRET: local-compose-secret
+    DATABASE_URL: postgres://krikbuzz:krikbuzz@db:5432/krikbuzz
+    REDIS_URL: redis://redis:6379
+    ADMIN_EMAIL: admin@example.com
+    ADMIN_PASSWORD: admin-password
+services:
+  app1: { <<: *app, ports: ["3001:3000"] }
+  app2: { <<: *app, ports: ["3002:3000"] }
+  redis: { image: "redis:7-alpine" }
+  db:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: krikbuzz, POSTGRES_PASSWORD: krikbuzz, POSTGRES_DB: krikbuzz }
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "krikbuzz"], interval: 2s, retries: 20 }

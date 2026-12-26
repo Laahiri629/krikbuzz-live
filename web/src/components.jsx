@@ -98,14 +98,16 @@ export function Scorecard({ card }) {
   ));
 }
 
-export function Predict({ matchId, slot, token, version, onNeedLogin }) {
+export function Predict({ matchId, slot, token, version, pushed, onNeedLogin }) {
   const [leaders, setLeaders] = useState(null);
   const [mine, setMine] = useState([]);
   const [message, setMessage] = useState('');
   const key = slot && `${slot.game}-${slot.innings}-${slot.over}`;
 
   useEffect(() => {
-    api(`/matches/${matchId}/leaderboard`).then((r) => setLeaders(r.leaderboard)).catch((e) => setMessage(e.message));
+    // After an over the new table arrives over the socket, so fans do not all fetch it at once.
+    if (pushed) setLeaders(pushed);
+    else api(`/matches/${matchId}/leaderboard`).then((r) => setLeaders(r.leaderboard)).catch((e) => setMessage(e.message));
     if (token) api(`/matches/${matchId}/predictions/me`, { token }).then((r) => setMine(r.predictions)).catch(() => {});
   }, [matchId, token, version]);
 
