@@ -83,6 +83,16 @@ describe('live feed', () => {
   });
 });
 
+test('a malformed socket path is dropped without crashing the server', async () => {
+  const { connect } = await import('node:net');
+  await new Promise((resolve) => {
+    const socket = connect(t.port, '127.0.0.1', () => socket.write('GET // HTTP/1.1\r\nHost: x\r\nConnection: Upgrade\r\nUpgrade: websocket\r\n\r\n'));
+    socket.on('close', resolve);
+    socket.on('error', resolve);
+  });
+  assert.equal((await t.call('/health')).status, 200);
+});
+
 describe('predictions', () => {
   const slot = async () => (await t.call('/matches/demo')).body.slot;
 

@@ -57,7 +57,9 @@ export function createHub({ store, matches }) {
   return {
     attach(server) {
       server.on('upgrade', (req, socket, head) => {
-        const url = new URL(req.url, 'http://localhost');
+        // A malformed path such as "//" must not crash the process.
+        const url = URL.parse(req.url, 'http://localhost');
+        if (!url) return socket.destroy();
         const matchId = url.searchParams.get('matchId');
         if (url.pathname !== '/ws' || !matches.has(matchId)) return socket.destroy();
         const raw = url.searchParams.get('since');
